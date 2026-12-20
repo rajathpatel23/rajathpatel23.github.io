@@ -1,30 +1,31 @@
 ---
-title: "Six Things I Got Wrong About Training a Simple Search Agent"
+title: "Six Learnings from Training a Simple Search Agent"
 date: 2026-12-19
 draft: false
-description: "Six things I got wrong training a tiny search agent, and what they taught me about measuring anything."
+description: "Six learnings from training a tiny search agent, most of them about what the score was actually measuring."
 tags: ["reinforcement-learning", "agents", "llm", "evaluation", "grpo"]
 categories: ["Technical"]
 showToc: true
 TocOpen: false
 ---
 
-_Six lessons from training a tiny search agent, most of them from predictions I got wrong, and what they taught me about measuring anything._
+My search agent was asked, "What city is the inventor of the Glimmer bell from?" and it scored zero.
 
-My AI agent was asked, "What city is the inventor of the Glimmer bell from?" and it scored zero.
+I opened the attempt and read the search log. The agent had found the inventor, Neri Birch, and then her
+city, Cavren. The right answer was already in front of it. But the agent only gets three turns, and a search
+or an answer each use one. It spent the last turn searching "Cavren" again, just to check, and never wrote
+an answer. The score was zero, even though the log already held the right city.
 
-I opened the attempt and read the search log. The agent had already found the inventor, Neri Birch, and then
-found her city, Cavren. With the answer already in the retrieved text, it searched for "Cavren" once more.
-That extra search used the last turn, so it never wrote an answer. The run scored zero because the budget
-ran out, even though the log already contained the right city.
+From the number alone, it looked like the agent didn't know the answer. The log said otherwise. A score of
+zero doesn't mean what you think it means. A score only tells you what it was built to count.
 
-That was the first of six things I got wrong while teaching a tiny AI agent to search. Most of them were
-beliefs I held without noticing, and I only found them when I wrote a prediction down and then checked it
-against the code. Each one came back to the same idea: **an AI agent does exactly what the score says. Most of
-the work is finding out what your score really says.**
+It's like a sales rep who does all the right work, then checks one more time instead of closing, and the
+quarter ends. Zero. The next time a score surprises you, check whether it measured what you meant it to
+measure.
 
-None of the six are really about AI. They're about measuring things, and anyone who has run a team, a sales
-process or a performance review will recognise them.
+This post is six learnings from debugging that agent, in the order I hit them: the score, how the model
+learns from it, and the fixes I borrowed from papers. Most of them started as predictions I wrote down and
+then checked against the code.
 
 ## The agent, in sixty seconds
 
@@ -39,9 +40,6 @@ scored, and it gets nudged toward whatever scored well. Repeat that over many qu
 should learn when to search, what to search for, and when to stop.
 
 ![One attempt is a log, and every line has an author](/img/posts/six-things/04-agent-loop.png)
-
-I expected the hard part to be the training algorithm. It wasn't. The hard part was trusting three things,
-one after another: the score, the learning, and the fixes. I'll take them in the order I ran into them.
 
 ## First, can I trust the score?
 
@@ -226,7 +224,7 @@ away a side effect that happened to help me.
 ![Dr. GRPO: my prediction failed](/img/posts/six-things/14-dr-grpo.png)
 
 That's when the whole project clicked for me. The fix was correct. It just fixed a problem I didn't have.
-Every one of the earlier mistakes had been a gap between what I thought my score measured and what it really
+Every one of the earlier lessons had been a gap between what I thought my score measured and what it really
 measured. This one was the same gap, one level up: between what I thought a fix did and what it actually did
 in my setting.
 
@@ -254,9 +252,12 @@ what each fix really does when you look closely. That was the point.
 ## The habit
 
 If I compress the project into one habit, it's the one that kept catching me out: **write down what you expect
-before you look.** I predicted a full stop was harmless and it zeroes the score. I predicted a published fix would help and it didn't. Each time, the gap between my prediction and the
-result was the lesson, and it showed up in the attempts themselves, not in the score. When a number surprises
-you, don't argue with it and don't blame the agent. Open what actually happened.
+before you look.** I predicted six searches, and the budget allowed two. I predicted a full stop was harmless,
+and it zeroes the score. I predicted a published fix would help, and it didn't. Each time, the gap between my
+prediction and the result was the lesson.
+
+The same habit works on the score itself. When a number surprises you, don't argue with it and don't blame the
+agent. Open the log and see what actually happened, the way I did with Cavren.
 
 Here are the questions I now ask before I trust any score, whether it's measuring an AI agent, a model or a
 team.
@@ -270,7 +271,8 @@ team.
 5. Will different attempts score differently, or will most reviews say the same thing?
 6. Does my evaluation share anything with what I trained on?
 
-An AI agent does exactly what the score says. The score is the part you wrote.
+My agent scored zero with the right answer sitting in its log. Like the sales rep, it had done the work, and
+the number couldn't see it. A score only tells you what it was built to count. Find out what yours counts.
 
 ---
 
