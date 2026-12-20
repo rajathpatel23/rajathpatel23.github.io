@@ -12,7 +12,7 @@ This collection covers topics in machine learning, statistics, and software engi
 
 ## Machine Learning & Deep Learning
 
-- **[An AI Agent Does Exactly What the Score Says](/posts/six-things-i-got-wrong-training-a-search-agent/)** - Six things I got wrong training a tiny search agent, and what they taught me about measuring anything.
+- **[Six Things I Got Wrong About Training a Simple Search Agent](/posts/six-things-i-got-wrong-training-a-search-agent/)** - Six things I got wrong training a tiny search agent, and what they taught me about measuring anything.
 - **[Pretrain, SFT, then the DPO run that held](/posts/tiny-shakespeare-sft-dpo/)** - A 15M-parameter model pretrained on tiny-shakespeare, fine-tuned to stop after one line, then aligned with DPO. The learning rate that worked for SFT broke generation; a tenfold cut fixed it.
 - **[Small ML Sub-Problems Inside Agents](/posts/small-ml-subproblems-inside-agents/)** - How agents decompose into independent ML sub-problems (search, retrieval, classification), each with its own exploit/explore dial and its own signal to optimize
 - **[Evidence-Driven Deep Research Agent](/posts/deep-research-agent/)** - How I built visibility into the research process itself: an explicit evidence state, step-level reward signals, and a planner that uses those signals deliberately. Includes ablation results comparing guided vs baseline planners and the connection to PRMs and GRPO.
