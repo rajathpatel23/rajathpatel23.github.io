@@ -1,5 +1,5 @@
 ---
-title: "An AI Agent Does Exactly What the Score Says"
+title: "Six Things I Got Wrong About Training a Simple Search Agent"
 date: 2026-12-19
 draft: false
 description: "Six things I got wrong training a tiny search agent, and what they taught me about measuring anything."
