@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img">
+<rect width="880" height="420" rx="18" fill="#f8fafc"/><text x="35" y="43" fill="#172033" font-family="Arial" font-size="24" font-weight="700">Clipping changes the slope, not the probability itself</text>
+<text x="35" y="69" fill="#526178" font-family="Arial" font-size="14">Per-token policy loss as a function of ratio r (ε = 0.2, no KL)</text>
+<g stroke="#a4b3c7" stroke-width="1.5" fill="none"><path d="M86 302 H419 M86 302 V102"/><path d="M498 302 H835 M498 302 V102"/></g>
+<g stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="1.5"><path d="M294 105 V304"/><path d="M624 105 V304"/></g>
+<g font-family="Arial" fill="#526178" font-size="14"><text x="88" y="330">0.5</text><text x="277" y="330">1.2</text><text x="399" y="330">1.6</text><text x="499" y="330">0.5</text><text x="610" y="330">0.8</text><text x="815" y="330">1.6</text><text x="415" y="350">r</text><text x="829" y="350">r</text></g>
+<text x="84" y="102" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#172033" font-weight="bold" fill="#2563eb">A = +2: flat above 1.2</text>
+<text x="497" y="102" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#172033" font-weight="bold" fill="#b45309">A = −2: flat below 0.8</text>
+<path d="M88 280 L294 172 L416 172" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294" cy="172" r="6" fill="#2563eb"/>
+<path d="M500 264 L624 264 L835 140" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="624" cy="264" r="6" fill="#b45309"/>
+<text x="309" y="156" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#172033" font-weight="bold" fill="#2563eb">gradient = 0</text><text x="507" y="245" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#172033" font-weight="bold" fill="#b45309">gradient = 0</text>
+<text x="88" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#172033" font-size="14">Positive advantage: no further reward for increasing r beyond 1.2.</text>
+<text x="88" y="400" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#172033" font-size="14">Negative advantage: no further reward for decreasing r below 0.8.</text>
+</svg>
