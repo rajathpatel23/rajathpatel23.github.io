@@ -174,6 +174,191 @@ body {
     border-left: 4px solid var(--border);
 }
 
+/* Side comment next to the related paragraph or formula */
+.post-content .with-comment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
+    gap: 1rem;
+    align-items: start;
+    margin: 1.2em 0 1.5em;
+}
+
+.post-content .with-comment-main > :first-child {
+    margin-top: 0;
+}
+
+.post-content .with-comment-main > :last-child {
+    margin-bottom: 0;
+}
+
+.post-content .with-comment-main .katex-display {
+    margin: 0.4em 0;
+}
+
+.post-content .with-comment-main table {
+    margin: 0.6em 0 0;
+}
+
+.post-content .comment-box {
+    margin: 0;
+    padding: 0.8rem 0.95rem;
+    background: var(--code-bg);
+    border: 1px solid var(--tertiary);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.post-content .comment-box-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.post-content .comment-box p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .post-content .with-comment {
+        grid-template-columns: 1fr;
+    }
+}
+
+.post-content .logit-nudge {
+    margin: 1.6rem 0;
+}
+
+.post-content .logit-nudge-head {
+    margin-bottom: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.post-content .logit-nudge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.post-content .logit-nudge-card {
+    padding: 0.85rem 0.95rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+}
+
+.post-content .logit-nudge-title {
+    margin-bottom: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.post-content .logit-nudge-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.2rem 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.post-content .logit-nudge-net {
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+}
+
+.post-content .logit-nudge figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .post-content .logit-nudge-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.post-content .jacobian-matrix {
+    margin: 1.6rem 0;
+}
+
+.post-content .jacobian-matrix-title {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.post-content .jacobian-matrix-grid {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.55rem;
+    max-width: 28rem;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.post-content .jacobian-matrix-col,
+.post-content .jacobian-matrix-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.post-content .jacobian-matrix-row {
+    justify-content: flex-end;
+    padding-right: 0.35rem;
+}
+
+.post-content .jacobian-matrix-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.4rem;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.post-content .jacobian-matrix-sampled {
+    border-width: 2px;
+}
+
+.post-content .jacobian-matrix figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-align: center;
+}
+
+@media (max-width: 420px) {
+    .post-content .jacobian-matrix-grid {
+        grid-template-columns: 4.4rem minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.4rem;
+    }
+
+    .post-content .jacobian-matrix-cell {
+        min-height: 3rem;
+        font-size: 1.1rem;
+    }
+}
+
 /* Better table styling */
 .post-content table {
     margin: 1.5em 0;

@@ -12,6 +12,7 @@ This collection covers topics in machine learning, statistics, and software engi
 
 ## Machine Learning & Deep Learning
 
+- **[GRPO - backwards](/posts/grpo-from-reward-to-transformer-gradients/)** - How a 1 or 0 on a whole response becomes a gradient on a transformer weight, through advantages, ratios, clipping, KL, logits, and shared weights.
 - **[Six Learnings from Training a Simple Search Agent](/posts/six-things-i-got-wrong-training-a-search-agent/)** - Six learnings from training a tiny search agent, most of them about what the score was actually measuring.
 - **[Pretrain, SFT, then the DPO run that held](/posts/tiny-shakespeare-sft-dpo/)** - A 15M-parameter model pretrained on tiny-shakespeare, fine-tuned to stop after one line, then aligned with DPO. The learning rate that worked for SFT broke generation; a tenfold cut fixed it.
 - **[Small ML Sub-Problems Inside Agents](/posts/small-ml-subproblems-inside-agents/)** - How agents decompose into independent ML sub-problems (search, retrieval, classification), each with its own exploit/explore dial and its own signal to optimize
