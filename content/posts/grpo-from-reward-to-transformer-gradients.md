@@ -484,62 +484,6 @@ $$
 
 That gradient continues through the earlier layers.
 
-## 9. Check in PyTorch
-
-The derivative we wrote by hand should match the gradient PyTorch computes. This check uses one token position, a two-token vocabulary, a positive advantage, clipping that is not limiting the update, and KL.
-
-```python
-import math
-import torch
-import torch.nn.functional as F
-
-dtype = torch.float64
-
-# Trainable logits: p(sampled token 0) = 0.44
-logits = torch.tensor(
-    [math.log(0.44), math.log(0.56)],
-    dtype=dtype,
-    requires_grad=True,
-)
-
-q = F.log_softmax(logits, dim=0)[0]
-q.retain_grad()
-
-# Old/ref probabilities are fixed for this update
-q_old = torch.tensor(math.log(0.40), dtype=dtype)
-q_ref = torch.tensor(math.log(0.44) + 0.5, dtype=dtype)
-
-A, eps, beta = 1.0, 0.2, 0.2
-r = torch.exp(q - q_old)
-policy_loss = -torch.minimum(
-    r * A,
-    r.clamp(1 - eps, 1 + eps) * A,
-)
-
-delta = q_ref - q
-kl = torch.exp(delta) - delta - 1
-loss = policy_loss + beta * kl
-
-loss.backward()
-
-manual_dq = -A * r.item() + beta * (1 - math.exp(delta.item()))
-manual_dz = torch.tensor([1 - 0.44, -0.56], dtype=dtype) * manual_dq
-
-print("dL/dq (manual):", manual_dq)
-print("dL/dq (pytorch):", q.grad.item())
-print("dL/dz (manual):", manual_dz.tolist())
-print("dL/dz (pytorch):", logits.grad.tolist())
-
-assert abs(q.grad.item() - manual_dq) < 1e-10
-assert torch.allclose(logits.grad, manual_dz, atol=1e-10)
-```
-
-Both paths should agree: $dL/dq \approx -1.229744$ and $dL/d\mathbf z \approx [-0.688657,\ +0.688657]$.
-
-A real training run still has more steps. The model writes a group of answers, and we score them. We skip tokens the model did not write, such as the prompt. Then we combine the token losses into one number and update the weights.
-
-How we combine those token losses matters. A long answer and a short answer can count differently. When I talk about the GRPO loss, I want to say how those token losses were combined.
-
 ## The path
 
 Reward scores a whole response. Advantage compares responses in a group. The ratio measures how the current model has changed at a sampled token. Clipping limits the incentive to push further in a favorable direction. KL keeps the model near a reference model. The chain rule carries that signal through log probabilities, logits, and shared weights.
